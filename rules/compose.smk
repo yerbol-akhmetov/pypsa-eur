@@ -110,6 +110,16 @@ def get_compose_inputs(w):
                 else []
             ),
             hourly_heat_demand_total=resources("hourly_heat_demand_total.nc"),
+            hourly_cooling_demand_total=(
+                resources("hourly_cooling_demand_total.nc")
+                if sector["cooling"]["enable"]
+                else []
+            ),
+            cooling_eer_profiles=(
+                resources("cooling_eer_profiles_total.nc")
+                if sector["cooling"]["enable"]
+                else []
+            ),
             industrial_production=resources("industrial_production_{horizon}.csv"),
             district_heat_share=resources("district_heat_share_{horizon}.csv"),
             heating_efficiencies=resources("heating_efficiencies.csv"),
